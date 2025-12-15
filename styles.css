@@ -1,0 +1,78 @@
+/* =======================================================
+   ESTILOS BASE Y UTILIDADES
+   ======================================================= */
+
+/* 1. Transiciones Globales Sutiles */
+/* Aplicamos la transición a todo para que los cambios de color y posición de Tailwind sean fluidos */
+* {
+    transition: all 0.2s ease-out; 
+}
+
+
+/* =======================================================
+   2. EFECTO GLASSMORHPISM (Fondo Borroso)
+   ======================================================= */
+.glass {
+    /* Fondo semi-transparente (opacity ya está en Tailwind: bg-slate-800/70) */
+    backdrop-filter: blur(8px); /* Aplica el desenfoque al fondo de los elementos */
+    -webkit-backdrop-filter: blur(8px); /* Compatibilidad con navegadores Webkit */
+    border: 1px solid rgba(255, 255, 255, 0.05); /* Borde sutil */
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2); /* Sombra sutil para destacar el efecto */
+}
+
+/* =======================================================
+   3. ANIMACIONES DE INTERFAZ
+   ======================================================= */
+
+/* Animación para el botón flotante CTA (Pulse Glow) */
+.pulse-glow {
+    /* La animación se define en @keyframes */
+    animation: pulse-glow-anim 2s infinite cubic-bezier(0.4, 0, 0.6, 1);
+    /* El box-shadow da el efecto de brillo suave */
+    box-shadow: 0 0 10px rgba(255, 107, 0, 0.7), 0 0 20px rgba(255, 107, 0, 0.4);
+}
+@keyframes pulse-glow-anim {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.8; transform: scale(1.05); }
+}
+
+/* Animación de fade-in para contenido que se carga */
+.animate-fade {
+    animation: fadeIn 0.5s ease-out;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Animación para el estado vacío (Empty State) */
+.float-anim {
+    animation: float 4s ease-in-out infinite;
+}
+@keyframes float {
+    0% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
+
+
+/* =======================================================
+   4. MEJORAS DE USABILIDAD (OCULTAR FLECHAS EN INPUT TYPE="NUMBER")
+   ======================================================= */
+
+/* Chrome, Safari, Edge, Opera */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+/* Firefox */
+input[type=number] {
+    -moz-appearance: textfield;
+}

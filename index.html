@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>r/TheLogicPath – Prevención basada en lógica</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900 text-slate-100">
+
+<nav class="sticky top-0 bg-slate-900/90 backdrop-blur border-b border-slate-700 z-50">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+    <div class="flex items-center space-x-2">
+      <h1 class="text-2xl font-black bg-clip-text text-transparent bg-gradient-to-r from-orange-400 to-red-500">
+        r/TheLogicPath
+      </h1>
+      <span class="hidden md:inline text-sm text-slate-400">Prevención basada en matemáticas</span>
+    </div>
+    <div class="space-x-2">
+      <label for="view-feed-radio" class="nav-label px-3 py-1.5 md:px-4 md:py-2 rounded transition-colors text-sm md:text-base cursor-pointer hover:bg-slate-700/70 text-slate-400">Historias</label>
+      
+      <label for="view-stats-radio" class="nav-label px-3 py-1.5 md:px-4 md:py-2 rounded transition-colors text-sm md:text-base cursor-pointer hover:bg-slate-700/70 text-slate-400">📈 Stats</label>
+    </div>
+  </div>
+</nav>
+
+<main id="app" class="max-w-7xl mx-auto p-6 grid grid-cols-1 md:grid-cols-12 gap-6"></main>
+
+<div id="newStoryModal" class="fixed inset-0 bg-black bg-opacity-70 hidden items-center justify-center z-[100]">
+  <div class="bg-slate-800 glass p-6 rounded-xl w-full max-w-xl max-h-[90vh] overflow-y-auto animate-fade">
+    <h2 class="text-2xl font-black mb-4 border-b border-slate-700 pb-2 text-orange-400">📝 Nueva Historia</h2>
+    <p class="text-sm text-slate-400 mb-4">
+      🔒 Tu identidad permanecerá anónima. Esta información ayuda a prevenir.
+    </p>
+    <form id="newStoryForm" class="space-y-4">
+      
+      <div><label for="historia_completa" class="block text-sm font-semibold mb-1">Historia completa (Implicación P → Q)</label><textarea id="historia_completa" required rows="6" placeholder="Describe tu experiencia. ¿Cuál fue tu intención (P) y cuál fue la realidad/consecuencia (Q)? Sé honesto sobre la contradicción (V → F)." class="w-full p-3 rounded bg-slate-900 border border-slate-700 focus:border-orange-500 focus:ring-1 focus:ring-orange-500/50"></textarea></div>
+      <div class="grid grid-cols-2 gap-4">
+        <div><label for="puntuacion_riesgo" class="block text-sm font-semibold mb-1">Puntuación de Riesgo (6-10)</label><select id="puntuacion_riesgo" required class="w-full p-3 rounded bg-slate-900 border border-slate-700 text-sm focus:border-orange-500 focus:ring-1 focus:ring-orange-500/50"><option value="" disabled selected>Selecciona</option><option value="6">6 - Moderado</option><option value="7">7 - Moderado/Alto</option><option value="8">8 - Alto</option><option value="9">9 - Muy Alto</option><option value="10">10 - Crítico</option></select></div>
+        <div><label for="semestre" class="block text-sm font-semibold mb-1">Semestre (1-10)</label><select id="semestre" required class="w-full p-3 rounded bg-slate-900 border border-slate-700 text-sm focus:border-orange-500 focus:ring-1 focus:ring-orange-500/50"><option value="" disabled selected>Selecciona</option><option value="1">1</option><option value="3">3</option><option value="5">5</option><option value="7">7</option><option value="9">9</option></select></div>
+      </div>
+      <div><label for="tags_sustancias" class="block text-sm font-semibold mb-1">Sustancias (Separadas por coma)</label><input type="text" id="tags_sustancias" required placeholder="Ej: Café, pastillas" class="w-full p-3 rounded bg-slate-900 border border-slate-700 focus:border-orange-500 focus:ring-1 focus:ring-orange-500/50"></div>
+      <div><label for="tags_intencion" class="block text-sm font-semibold mb-1">Motivo/Intención (Separado por coma)</label><input type="text" id="tags_intencion" required placeholder="Ej: Concentración, Reducir estrés" class="w-full p-3 rounded bg-slate-900 border border-slate-700 focus:border-orange-500 focus:ring-1 focus:ring-orange-500/50"></div>
+      <div><label for="universidad" class="block text-sm font-semibold mb-1">Universidad (Opcional)</label><input type="text" id="universidad" placeholder="Ej: UNAM, ITESM" class="w-full p-3 rounded bg-slate-900 border border-slate-700 focus:border-orange-500 focus:ring-1 focus:ring-orange-500/50"></div>
+
+      <div class="flex justify-end space-x-4 pt-4">
+        <button type="button" id="closeModalBtn" class="px-6 py-2 rounded bg-slate-700 hover:bg-slate-600 transition">Cancelar</button>
+        <button type="submit" class="px-6 py-2 rounded font-bold text-white bg-gradient-to-r from-orange-600 to-red-600 hover:from-orange-500 hover:to-red-500 transition">Compartir de forma anónima</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<button id="addStoryBtn" class="fixed bottom-6 right-6 md:bottom-10 md:right-10 w-16 h-16 md:w-20 md:h-20 rounded-full text-3xl md:text-4xl text-white bg-gradient-to-r from-orange-600 to-red-600 pulse-glow z-40 flex items-center justify-center shadow-2xl hover:scale-105 transition-transform" title="Agregar Nueva Historia">
+  <span class="leading-none">+</span>
+</button>
+
+<script src="script.js" defer></script> 
+
+</body>
+</html>
